@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>훌륭한 일을 해내는 방법 — 창업 팀 플레이북</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0b;
+  --bg2: #131310;
+  --bg3: #1a1a16;
+  --bg4: #222219;
+  --line: #2a2a24;
+  --line2: #3a3a32;
+  --text: #f0ece2;
+  --text2: #a09a8a;
+  --text3: #65604f;
+  --accent: #c9a84c;
+  --accent2: #e8c96e;
+  --accent-dim: rgba(201,168,76,0.12);
+  --accent-dim2: rgba(201,168,76,0.06);
+  --green: #6ba87a;
+  --green-dim: rgba(107,168,122,0.1);
+  --red: #c96b6b;
+  --red-dim: rgba(201,107,107,0.1);
+  --blue: #6b9ac9;
+  --blue-dim: rgba(107,154,201,0.1);
+  --serif: 'DM Serif Display', serif;
+  --sans: 'Noto Sans KR', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --r: 6px;
+  --r2: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.75;
+  font-size: 15px;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── SIDEBAR ─── */
+nav {
+  width: 240px;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--line);
+  padding: 2rem 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+.nav-logo {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+.nav-logo .site-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--accent);
+  line-height: 1.3;
+  display: block;
+}
+.nav-logo .site-sub {
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.nav-section {
+  padding: 0 1.5rem;
+  margin-bottom: 0.25rem;
+}
+.nav-section-label {
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-weight: 500;
+  margin-bottom: 6px;
+  margin-top: 1.25rem;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 6px 10px;
+  border-radius: var(--r);
+  transition: all .15s;
+  margin-bottom: 2px;
+}
+nav a:hover { background: var(--bg3); color: var(--text); }
+nav a.active { background: var(--accent-dim); color: var(--accent); }
+nav a .step-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* ─── MAIN ─── */
+main {
+  margin-left: 240px;
+  flex: 1;
+  max-width: 860px;
+  padding: 4rem 3.5rem 8rem;
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 3rem 0 4rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4rem;
+}
+.hero-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: .06em;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-desc {
+  color: var(--text2);
+  font-size: 15px;
+  max-width: 540px;
+  line-height: 1.75;
+}
+.hero-meta {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.hero-meta-item .label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; }
+.hero-meta-item .value { font-size: 13px; color: var(--text2); }
+
+/* ─── SECTION HEADERS ─── */
+.section { margin-bottom: 5rem; }
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+}
+.section h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--text);
+  margin-bottom: .75rem;
+}
+.section-desc {
+  color: var(--text2);
+  font-size: 14px;
+  margin-bottom: 2rem;
+  max-width: 580px;
+}
+
+/* ─── STEP CARDS ─── */
+.step-card {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.75rem 2rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background .15s;
+}
+.step-header:hover { background: var(--bg3); }
+.step-number {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.step-meta { flex: 1; }
+.step-meta h3 { font-size: 17px; font-weight: 500; color: var(--text); line-height: 1.3; margin-bottom: 3px; }
+.step-meta .step-origin { font-size: 12px; color: var(--text3); }
+.step-toggle { font-size: 12px; color: var(--text3); transition: transform .25s; margin-top: 4px; }
+.step-card.open .step-toggle { transform: rotate(180deg); }
+.step-body { display: none; padding: 2rem; }
+.step-card.open .step-body { display: block; }
+
+/* ─── Q LIST ─── */
+.q-section-title {
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-weight: 500;
+  margin-bottom: 10px;
+  margin-top: 1.5rem;
+}
+.q-section-title:first-child { margin-top: 0; }
+.q-list { list-style: none; }
+.q-list li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text2);
+}
+.q-list li:last-child { border-bottom: none; }
+.q-list li::before {
+  content: "→";
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 13px;
+}
+.q-list li strong { color: var(--text); font-weight: 500; }
+
+/* ─── METHOD BLOCKS ─── */
+.method-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 1.5rem;
+}
+.method-card {
+  background: var(--bg3);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1rem 1.1rem;
+}
+.method-card .m-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .06em;
+  margin-bottom: 6px;
+}
+.method-card .m-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.method-card .m-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+/* ─── WARN / QUOTE ─── */
+.pg-quote {
+  background: var(--accent-dim2);
+  border-left: 2px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.75;
+  border-radius: 0 var(--r) var(--r) 0;
+  font-style: italic;
+}
+.pg-quote cite {
+  display: block;
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 6px;
+  font-style: normal;
+  letter-spacing: .04em;
+}
+.warn-box {
+  background: rgba(201,107,107,.08);
+  border: 1px solid rgba(201,107,107,.2);
+  border-radius: var(--r);
+  padding: .85rem 1rem;
+  font-size: 13px;
+  color: #e09090;
+  margin-top: 1rem;
+}
+
+/* ─── WORKSHOP TIMELINE ─── */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: var(--line2);
+}
+.tl-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -1.75rem; top: 7px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 1px solid var(--line2);
+}
+.tl-item.active::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.tl-time {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.tl-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.tl-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ─── 5 LENSES ─── */
+.lens-row {
+  background: var(--bg3);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.lens-row:hover { border-color: var(--line2); }
+.lens-row.open { border-color: var(--accent); }
+.lens-row-header { display: flex; align-items: center; gap: 10px; }
+.lens-icon {
+  width: 30px; height: 30px;
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  background: var(--bg4);
+}
+.lens-title { font-size: 13.5px; font-weight: 500; color: var(--text); flex: 1; }
+.lens-sub { font-size: 12px; color: var(--text3); }
+.lens-chevron { font-size: 10px; color: var(--text3); transition: transform .2s; }
+.lens-row.open .lens-chevron { transform: rotate(180deg); }
+.lens-body { display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.lens-row.open .lens-body { display: block; }
+.lens-steps .ls { display: flex; gap: 10px; font-size: 13px; color: var(--text2); padding: 6px 0; line-height: 1.55; }
+.lens-steps .ls::before { content: attr(data-n); color: var(--text3); font-family: var(--mono); font-size: 11px; flex-shrink: 0; padding-top: 2px; }
+.example {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: var(--bg4);
+  border-radius: var(--r);
+  font-size: 12.5px;
+  color: var(--text3);
+  line-height: 1.6;
+}
+.example strong { color: var(--text2); font-weight: 400; }
+
+/* ─── SIGNAL GRID ─── */
+.signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1rem; }
+.signal-card {
+  padding: 10px 12px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+}
+.signal-label { font-size: 11px; font-weight: 500; margin-bottom: 4px; }
+.signal-text { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+/* ─── VALIDATION SCORE ─── */
+.score-item { margin-bottom: 16px; }
+.score-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.score-qlabel { font-size: 13px; color: var(--text); }
+.score-val { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--line2);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: transform .1s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.score-sub { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-top: 4px; }
+#verdict {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--r2);
+  border: 1px solid var(--line);
+  background: var(--bg3);
+}
+.verdict-score-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.verdict-num { font-family: var(--serif); font-size: 36px; }
+.verdict-max { font-size: 14px; color: var(--text3); }
+.verdict-bar { height: 4px; border-radius: 2px; background: var(--line2); margin-bottom: 10px; }
+.verdict-fill { height: 4px; border-radius: 2px; transition: width .4s, background .4s; }
+.verdict-label { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.verdict-desc { font-size: 12.5px; color: var(--text2); line-height: 1.6; }
+
+/* ─── CHECKLIST ─── */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.55;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-icon {
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--line2);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+  transition: all .1s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: transparent;
+}
+.checklist li.checked .check-icon {
+  background: var(--green);
+  border-color: var(--green);
+  color: #0d0d0b;
+}
+.checklist li.checked .check-text { text-decoration: line-through; color: var(--text3); }
+
+/* ─── FOOTER ─── */
+footer {
+  margin-top: 5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--text3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+footer a { color: var(--text3); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+.footer-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text3);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 800px) {
+  nav { display: none; }
+  main { margin-left: 0; padding: 2rem 1.5rem 6rem; }
+  .method-grid { grid-template-columns: 1fr; }
+  .signal-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero, .section { animation: fadeUp .5s ease both; }
+.section:nth-child(2) { animation-delay: .05s; }
+.section:nth-child(3) { animation-delay: .1s; }
+.section:nth-child(4) { animation-delay: .15s; }
+.section:nth-child(5) { animation-delay: .2s; }
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR NAV ─── -->
+<nav>
+  <div class="nav-logo">
+    <span class="site-title">훌륭한 일을 해내는 방법</span>
+    <span class="site-sub">창업 팀 플레이북 · Paul Graham</span>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">개요</div>
+    <a href="#intro">프레임워크 소개</a>
+    <a href="#overview">4단계 전체 구조</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">4단계 프레임워크</div>
+    <a href="#step1">
+      <span class="step-dot" style="background:rgba(107,154,201,.2);color:#6b9ac9">1</span>
+      분야 선택
+    </a>
+    <a href="#step2">
+      <span class="step-dot" style="background:rgba(107,168,122,.2);color:#6ba87a">2</span>
+      최전선 학습
+    </a>
+    <a href="#step3">
+      <span class="step-dot" style="background:rgba(201,168,76,.2);color:#c9a84c">3</span>
+      빈틈 발견
+    </a>
+    <a href="#step4">
+      <span class="step-dot" style="background:rgba(201,107,107,.2);color:#c96b6b">4</span>
+      집요한 탐구
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">심화 방법론</div>
+    <a href="#unfashionable">유행 않는 문제 발굴</a>
+    <a href="#blind">맹목적 가정 5렌즈</a>
+    <a href="#workshop">팀 워크숍 가이드</a>
+    <a href="#validation">아이디어 검증 점수</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">실행</div>
+    <a href="#checklist">팀 체크리스트</a>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero" id="intro">
+    <span class="hero-badge">Paul Graham Essay · 2023 · 창업 팀 버전</span>
+    <h1>훌륭한 일을 해내는<br><em>4단계 방법</em></h1>
+    <p class="hero-desc">
+      폴 그레이엄의 에세이 "How to Do Great Work"을 창업 팀 맥락으로 재해석한 플레이북입니다.
+      각 단계별 핵심 질문과 실전 방법론을 담았습니다.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">원문 출처</span>
+        <span class="value">paulgraham.com, 2023.07</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">적용 대상</span>
+        <span class="value">창업 팀 / 사이드 프로젝트</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">핵심 키워드</span>
+        <span class="value">호기심 · 진실함 · 일관성</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="section" id="overview">
+    <div class="section-eyebrow">Overview</div>
+    <h2>4단계 전체 구조</h2>
+    <p class="section-desc">화가부터 물리학자까지 훌륭한 일을 해낸 모든 사람이 따른 공통 패턴. 이 중 2단계와 4단계가 가장 힘든 구간이다.</p>
+
+    <div class="method-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px;">
+      <div class="method-card" style="border-top: 2px solid var(--blue);">
+        <div class="m-num">STEP 01</div>
+        <div class="m-title" style="color:var(--blue)">분야 선택</div>
+        <div class="m-desc">적성 × 흥미 × 잠재력이 겹치는 교집합 찾기</div>
+      </div>
+      <div class="method-card" style="border-top: 2px solid var(--green);">
+        <div class="m-num">STEP 02</div>
+        <div class="m-title" style="color:var(--green)">최전선 학습</div>
+        <div class="m-desc">지식의 최전선(frontier)에 도달할 때까지 배우기</div>
+      </div>
+      <div class="method-card" style="border-top: 2px solid var(--accent);">
+        <div class="m-num">STEP 03</div>
+        <div class="m-title" style="color:var(--accent)">빈틈 발견</div>
+        <div class="m-desc">남들이 당연시하는 것에 "왜?"를 던지기</div>
+      </div>
+      <div class="method-card" style="border-top: 2px solid var(--red);">
+        <div class="m-num">STEP 04</div>
+        <div class="m-title" style="color:var(--red)">집요한 탐구</div>
+        <div class="m-desc">아웃라이어 아이디어를 대담하게 쫓아가기</div>
+      </div>
+    </div>
+
+    <div class="pg-quote">
+      "정리하자면 네 단계입니다. 분야를 선택하고, 최전선에 도달할 때까지 배우고, 지식의 빈틈을 알아차린 뒤, 가능성 있는 빈틈을 집요하게 탐구하는 것. 화가부터 물리학자에 이르기까지 훌륭한 일을 해낸 거의 모든 사람들은 사실상 이 방식을 따랐습니다."
+      <cite>— Paul Graham, How to Do Great Work (2023)</cite>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="section" id="step1">
+    <div class="section-eyebrow">Step 01 · 분야 선택</div>
+    <h2>우리는 왜 이 문제를 풀어야 하나?</h2>
+    <p class="section-desc">가장 강력한 세 가지 동기는 호기심, 즐거움, 그리고 인정 욕구다. 이 세 가지가 한데 뭉칠 때 세상에서 가장 강력한 원동력이 된다.</p>
+
+    <div class="step-card open" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-number" style="background:var(--blue-dim);color:var(--blue)">1</div>
+        <div class="step-meta">
+          <h3>팀에게 던져야 할 핵심 질문</h3>
+          <span class="step-origin">원칙: 적성 × 흥미 × 잠재력(scope)의 교집합</span>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="step-body">
+        <ul class="q-list">
+          <li>팀원 각자가 이 문제를 <strong>"남들보다 유독 집착"하는 이유</strong>가 있는가? 단순한 흥미인가, 과거 경험에서 나온 절박함인가?</li>
+          <li>이 문제가 해결되면 세상이 어떻게 달라지는가? 잠재력(scope)이 충분히 넓은가?</li>
+          <li>우리 팀이 이 문제를 풀기에 <strong>남다른 포지션</strong>(경험, 인맥, 관점)이 있는가?</li>
+          <li>"흥미로운 것"과 "중요한 것"이 지금 하나로 수렴되고 있는가?</li>
+          <li>이 분야를 더 깊이 알아갈수록 <strong>더 흥미로워지는가</strong>, 아니면 식어가는가?</li>
+          <li>만약 이 일에서 돈을 벌 수 없다면, 그래도 하겠는가?</li>
+        </ul>
+        <div class="warn-box">
+          ⚠ PG의 경고 — "유행하는 문제"에 휩쓸리지 말 것. 유행하지 않는 문제가 심각하게 저평가되어 있다. 가장 기회가 많은 곳은 아무도 보지 않는 곳이다.
+        </div>
+        <div class="pg-quote">
+          "당신이 남들보다 유독 집착할 정도로 호기심을 가지는 것은 무엇입니까? 남들이라면 지루해서 하품을 할 법한 주제인데도, 당신은 미칠 듯이 궁금해하는 무언가가 있나요? 바로 그것이 당신이 찾아야 할 대상입니다."
+          <cite>— Paul Graham</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-number" style="background:var(--blue-dim);color:var(--blue)">+</div>
+        <div class="step-meta">
+          <h3>더 깊게 파는 방법 — 유행하지 않는 문제 발굴법 5가지</h3>
+          <span class="step-origin">심화 방법론 · 클릭하면 펼쳐집니다</span>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="step-body">
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">🪦</div>
+            <div style="flex:1"><div class="lens-title">묘지 발굴법</div><div class="lens-sub">다들 포기했지만 문제는 여전히 존재하는 영역</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="01">5~10년 전 유망했지만 지금은 아무도 언급 안 하는 기술·분야 목록 작성</div>
+              <div class="ls" data-n="02">그 분야가 "실패했다"고 여겨지는 이유를 구체적으로 조사 (기술 한계? 타이밍? 유통?)</div>
+              <div class="ls" data-n="03">그 실패 이유가 지금도 유효한지, 아니면 무언가 바뀌었는지 확인</div>
+              <div class="ls" data-n="04">변화한 조건(AI, 인프라, 규제, 인식)과 결합하면 지금 풀 수 있는지 검토</div>
+            </div>
+            <div class="example"><strong>실제 사례</strong> — 원격 의료: 2010년대 초 규제와 수가 문제로 묻혔지만, 코로나 이후 규제 완화로 재점화. 포기한 팀들이 남긴 코드베이스와 학습은 새 팀의 자산이 됨.</div>
+          </div>
+        </div>
+
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">😤</div>
+            <div style="flex:1"><div class="lens-title">불만 고고학</div><div class="lens-sub">전문가들이 묵묵히 감내하는 불편함 파기</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="01">특정 분야 커뮤니티에서 "왜 아직도", "이게 원래 이래" 표현 수집</div>
+              <div class="ls" data-n="02">해당 문제가 10년 전 글에도 나오는지 확인 → 오래된 문제일수록 가치 있음</div>
+              <div class="ls" data-n="03">전문가 인터뷰에서 "당연히 그런 거지"라고 체념하며 말하는 순간 포착</div>
+              <div class="ls" data-n="04">직접 만든 workaround (엑셀, 수기 프로세스) 수집·분석</div>
+            </div>
+            <div class="example"><strong>탐색 키워드</strong> — "아직도 이걸 수작업으로" / "왜 이게 자동화가 안 되지" / "이 업계는 원래 이래" / "하도 불편해서 내가 만들었음"</div>
+          </div>
+        </div>
+
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">📊</div>
+            <div style="flex:1"><div class="lens-title">역유행 스캐닝</div><div class="lens-sub">버블 이후 과도하게 버려진 영역 포착</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="01">3~7년 전 VC 투자가 몰렸다가 지금은 거의 없는 카테고리 목록화</div>
+              <div class="ls" data-n="02">실패 이유 분석 → 문제 자체가 사라진 건지, 실행이 잘못된 건지 구분</div>
+              <div class="ls" data-n="03">문제는 남아있는데 팀/기술이 문제였다면 → 지금 조건이 갖춰졌는지 확인</div>
+              <div class="ls" data-n="04">그 분야에서 조용히 살아남아 수익 내고 있는 "언더레이더" 기업 분석</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">🧬</div>
+            <div style="flex:1"><div class="lens-title">분야 교차법</div><div class="lens-sub">두 분야 사이의 빈 공간 — PG의 핵심 통찰</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="01">팀원 각자의 배경 분야 목록 작성 (전공, 전 직장, 취미, 관심사)</div>
+              <div class="ls" data-n="02">두 분야를 조합해서 "A 분야 방식을 B 분야에 적용하면?" 반복</div>
+              <div class="ls" data-n="03">"아직 아무도 안 한 것 같다"는 느낌이 드는 조합에 표시</div>
+              <div class="ls" data-n="04">해당 교차점에서 실제로 고통받는 사람이 존재하는지 검증</div>
+            </div>
+            <div class="example"><strong>교차 예시</strong> — 게임 UX × 기업 교육 / 공급망 물류 × 소셜 미디어 / 심리치료 × HR테크</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="section" id="step2">
+    <div class="section-eyebrow">Step 02 · 최전선 학습</div>
+    <h2>이 시장의 끝까지 가봤는가?</h2>
+    <p class="section-desc">지식은 프랙탈처럼 뻗어나간다. 최전선에 가까이 다가갈수록, 그곳이 온통 빈틈투성이라는 사실을 깨닫게 된다.</p>
+
+    <div class="step-card open" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-number" style="background:var(--green-dim);color:var(--green)">2</div>
+        <div class="step-meta">
+          <h3>팀에게 던져야 할 핵심 질문</h3>
+          <span class="step-origin">원칙: 지식의 최전선(frontier)까지 배우기</span>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="step-body">
+        <ul class="q-list">
+          <li>이 분야의 <strong>가장 앞선 솔루션과 연구</strong>를 팀 전체가 이해하고 있는가?</li>
+          <li>경쟁사들이 왜 이 방식으로 했는지 <strong>실제 이유</strong>를 아는가? (공식 발표 말고 진짜 이유)</li>
+          <li>잠재 고객의 현재 대안(workaround)이 정확히 무엇인지 <strong>직접 관찰</strong>했는가?</li>
+          <li>이 시장에서 "당연하게 여겨지는 것들"의 리스트를 만들었는가?</li>
+          <li>이 분야의 역사적 실패 사례들을 충분히 공부했는가?</li>
+          <li>가장 날카로운 실무자 10명과 대화해봤는가?</li>
+        </ul>
+
+        <div class="q-section-title">AI 시대 최전선 학습 가속 방법</div>
+        <div class="method-grid">
+          <div class="method-card">
+            <div class="m-num">방법 01</div>
+            <div class="m-title">논문·리포트 AI 요약</div>
+            <div class="m-desc">AI를 활용해 분야 최신 논문과 산업 리포트를 빠르게 지도화. 깊이는 직접 읽어야 함.</div>
+          </div>
+          <div class="method-card">
+            <div class="m-num">방법 02</div>
+            <div class="m-title">고객 인터뷰 20건+</div>
+            <div class="m-desc">Mom Test 원칙. 우리 아이디어 말하지 말고, 그들의 현재 행동만 물어볼 것.</div>
+          </div>
+          <div class="method-card">
+            <div class="m-num">방법 03</div>
+            <div class="m-title">경쟁사 역분석</div>
+            <div class="m-desc">기능 비교가 아닌 "왜 이렇게 만들었나?" 역추적. 그들의 선택이 말해주는 제약 조건 파악.</div>
+          </div>
+          <div class="method-card">
+            <div class="m-num">방법 04</div>
+            <div class="m-title">현장 직접 관찰</div>
+            <div class="m-desc">고객이 실제로 어떻게 일하는지 1시간 옆에서 보기. 말과 행동의 괴리가 핵심 인사이트.</div>
+          </div>
+        </div>
+
+        <div class="pg-quote">
+          "지식은 프랙탈처럼 뻗어나갑니다. 멀리서 보면 그 가장자리가 매끄러워 보이지만, 막상 최전선에 가까이 다가갈 만큼 깊이 파고들고 나면, 그곳이 온통 빈틈투성이라는 사실을 깨닫게 됩니다."
+          <cite>— Paul Graham</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="section" id="step3">
+    <div class="section-eyebrow">Step 03 · 빈틈 발견</div>
+    <h2>아무도 묻지 않은 "왜?"가 있는가?</h2>
+    <p class="section-desc">많은 위대한 발견들은 남들이 너무나 당연하게 여기는 것들에 대해 "왜?"라는 질문을 던진 데서 시작되었다.</p>
+
+    <div class="step-card open" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-number" style="background:var(--accent-dim);color:var(--accent)">3</div>
+        <div class="step-meta">
+          <h3>팀에게 던져야 할 핵심 질문</h3>
+          <span class="step-origin">원칙: 남들이 당연시하는 것에 "왜?"를 던지기</span>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="step-body">
+        <ul class="q-list">
+          <li><strong>"이 업계 사람들이 종교처럼 믿는 원칙"은 무엇인가?</strong> 그것이 사실인지 증거가 있는가?</li>
+          <li>그 원칙을 깨버리면 어떤 가능성이 열리는가?</li>
+          <li>고객이 "당연히 불편한 것"으로 받아들이는 pain point는 무엇인가?</li>
+          <li>기존 솔루션이 <strong>회피하고 있는 trade-off</strong>는 무엇인가?</li>
+          <li>이 분야에서 다른 업계의 방식을 가져오면 어떻게 되는가?</li>
+          <li>가장 불만을 가진 사람들이 현재 어떤 임시방편을 쓰고 있는가?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card" onclick="toggleStep(this)" id="blind">
+      <div class="step-header">
+        <div class="step-number" style="background:var(--accent-dim);color:var(--accent)">+</div>
+        <div class="step-meta">
+          <h3>심화 방법론 — 맹목적 가정 찾기 5가지 렌즈</h3>
+          <span class="step-origin">업계의 "당연한 것"을 공격하는 5가지 관점</span>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="step-body">
+        <p style="font-size:13px;color:var(--text2);margin-bottom:1.25rem;">각 렌즈는 업계 가정을 공격하는 서로 다른 각도입니다. 자신의 분야에 대입해 보세요.</p>
+
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">💰</div>
+            <div style="flex:1"><div class="lens-title">렌즈 1 — 가격 구조 가정</div><div class="lens-sub">왜 이런 방식으로 돈을 받나?</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="Q">"왜 이 업계는 이런 방식으로 돈을 받나? 꼭 그래야 하나?"</div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="lens-steps">
+              <div class="ls" data-n="→">구독 vs 건당 / 번들 vs 언번들 / 선불 vs 후불 / 무료+프리미엄</div>
+            </div>
+            <div class="example"><strong>사례</strong> — Adobe: 패키지 판매 → 구독. Dollar Shave Club: 고마진 면도기 → 저가 구독 직판.</div>
+          </div>
+        </div>
+
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">👥</div>
+            <div style="flex:1"><div class="lens-title">렌즈 2 — 고객 정의 가정</div><div class="lens-sub">이 업계가 '고객'으로 보지 않는 사람이 있는가?</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="Q">"이 업계가 '고객'으로 보지 않는 사람이 있는가? 왜 그들을 무시하나?"</div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="lens-steps">
+              <div class="ls" data-n="→">소외된 집단 / 규모가 작다고 무시된 세그먼트 / 직접 구매 못 하는 사람</div>
+            </div>
+            <div class="example"><strong>사례</strong> — Canva: 비디자이너를 고객으로. Stripe: 개발자를 결제 고객으로. Duolingo: 돈 못 내는 사람도 고객으로.</div>
+          </div>
+        </div>
+
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">🚚</div>
+            <div style="flex:1"><div class="lens-title">렌즈 3 — 유통·접근 가정</div><div class="lens-sub">왜 이 방식으로만 판매·전달되나?</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="Q">"왜 이 방식으로만 판매·전달되나? 다른 채널이 불가능한 이유가 뭔가?"</div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="lens-steps">
+              <div class="ls" data-n="→">직판 vs 유통망 / 오프라인 vs 온라인 / 전문가 매개 vs 직접 접근</div>
+            </div>
+            <div class="example"><strong>사례</strong> — Warby Parker: 안경은 오프라인에서만 → 온라인 직판. 원격의료: 대면 필수 → 비대면 가능.</div>
+          </div>
+        </div>
+
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">📦</div>
+            <div style="flex:1"><div class="lens-title">렌즈 4 — 서비스 단위 가정</div><div class="lens-sub">왜 이 단위로 쪼개거나 묶어서 파나?</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="Q">"왜 이 단위로 쪼개거나 묶어서 파나? 더 작게 또는 더 크게 하면?"</div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="lens-steps">
+              <div class="ls" data-n="→">프로젝트 단위 → 시간 단위 → 결과 단위 / 기능 묶음 해체 or 결합</div>
+            </div>
+            <div class="example"><strong>사례</strong> — Airbnb: 호텔 1박 → 집 하루. Upwork: 정규직 → 시간 단위. Netflix: 앨범 구매 → 곡 스트리밍.</div>
+          </div>
+        </div>
+
+        <div class="lens-row" onclick="event.stopPropagation();toggleLens(this)">
+          <div class="lens-row-header">
+            <div class="lens-icon">🔗</div>
+            <div style="flex:1"><div class="lens-title">렌즈 5 — 중간자 가정 (한국 시장 최강)</div><div class="lens-sub">이 중간자가 제공하는 가치가 실제인가, 관행인가?</div></div>
+            <span class="lens-chevron">▼</span>
+          </div>
+          <div class="lens-body">
+            <div class="lens-steps">
+              <div class="ls" data-n="Q">"왜 이 중간자가 필요한가? 그들이 제공하는 가치가 실제인가, 관행인가?"</div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="lens-steps">
+              <div class="ls" data-n="→">브로커 / 에이전시 / 유통상 / 인증기관 / 전문가 자격 요건</div>
+            </div>
+            <div class="example"><strong>한국 유망 분야</strong> — 부동산 중개, 의료 소개, 법률 자문, 보험 설계, 취업 헤드헌팅 — 중간자 구조가 견고하고 비용이 불투명한 영역.</div>
+          </div>
+        </div>
+
+        <div class="q-section-title" style="margin-top:1.5rem">각 가정에 던질 4가지 심문 질문</div>
+        <ul class="q-list">
+          <li><strong>왜 그런가?</strong> — 이 규칙이 생긴 역사적·구조적 이유가 뭔가? "원래 그래서"가 이유라면 가정일 확률이 높음.</li>
+          <li><strong>항상 그랬나?</strong> — 이 규칙이 생기기 전에는 어땠는가? 20~30년 안에 생긴 규칙이면 기술·제도로 깰 수 있음.</li>
+          <li><strong>다른 업계는?</strong> — 비슷한 가정을 이미 깬 다른 분야가 있는가? 유추가 가장 강력한 아이디어 원천.</li>
+          <li><strong>깨면 누가 화나나?</strong> — 기득권이 분노할수록 가치가 크다. 아무도 신경 안 쓰면 그냥 나쁜 아이디어.</li>
+        </ul>
+
+        <div class="signal-grid">
+          <div class="signal-card">
+            <div class="signal-label" style="color:var(--green)">✓ 진짜 맹목적 가정 신호</div>
+            <div class="signal-text">· "업계 특성상 원래 불가능해"<br>· 기존 플레이어가 절대 안 건드림<br>· 파고들수록 가능성이 보임<br>· 내부인도 불편하다고 인정함</div>
+          </div>
+          <div class="signal-card">
+            <div class="signal-label" style="color:var(--red)">✗ 그냥 나쁜 아이디어 신호</div>
+            <div class="signal-text">· 깨도 아무도 신경 안 씀<br>· 이유가 있어서 그렇게 된 것<br>· 파고들수록 우울해짐<br>· 규제·물리적 한계가 명확함</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="section" id="step4">
+    <div class="section-eyebrow">Step 04 · 집요한 탐구</div>
+    <h2>아웃라이어 베팅을 실행하고 있는가?</h2>
+    <p class="section-desc">훌륭한 일을 해내기 위한 레시피는 단순하다. 야심 찬 프로젝트에 무식할 정도로 매달리면, 거기서 무언가 좋은 결과가 반드시 나온다.</p>
+
+    <div class="step-card open" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-number" style="background:var(--red-dim);color:var(--red)">4</div>
+        <div class="step-meta">
+          <h3>팀에게 던져야 할 핵심 질문</h3>
+          <span class="step-origin">원칙: Staying Upwind — 가장 흥미롭고 미래 선택지를 여는 것에 뛰어들기</span>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="step-body">
+        <ul class="q-list">
+          <li>우리 아이디어가 처음엔 <strong>"나빠 보이지만 올바른 방향으로 미친"</strong> 것인가? 아니면 그냥 나쁜 것인가?</li>
+          <li>MVP를 지금 당장 만들 수 있는 <strong>가장 작은 형태</strong>로 정의했는가?</li>
+          <li>실패할 경우에도 얻는 것(학습, 영역 탐색)이 분명한가?</li>
+          <li>팀 전체가 기꺼이 <strong>"장난감 같다"는 비웃음</strong>을 견딜 준비가 됐는가?</li>
+          <li>"나는 지금, 내가 가장 하고 싶어 하는 그 일에 전부를 쏟아붓고 있는가?"</li>
+          <li>프로젝트 단위로 미루고 있는 게 아닌가? 자잘한 것들에 바쁜 척하는 건 아닌가?</li>
+        </ul>
+
+        <div class="q-section-title" style="margin-top:1.5rem">실행 원칙 3가지 (PG 기준)</div>
+        <div class="method-grid" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="method-card" style="border-top:2px solid var(--red)">
+            <div class="m-num">원칙 01</div>
+            <div class="m-title">Staying Upwind</div>
+            <div class="m-desc">완벽한 계획보다 "지금 가장 흥미롭고 미래 선택지를 여는 것"을 선택하는 습관.</div>
+          </div>
+          <div class="method-card" style="border-top:2px solid var(--red)">
+            <div class="m-num">원칙 02</div>
+            <div class="m-title">일관성</div>
+            <div class="m-desc">폭발적인 하루보다 "아무것도 안 하는 날 없이 매일 조금씩." 누적 효과를 과소평가하지 말 것.</div>
+          </div>
+          <div class="method-card" style="border-top:2px solid var(--red)">
+            <div class="m-num">원칙 03</div>
+            <div class="m-title">작게 시작</div>
+            <div class="m-desc">"뭐, 얼마나 어렵겠어?"로 시작해 일단 뛰어들기. 세상의 위대한 것들은 모두 장난감에서 시작됐다.</div>
+          </div>
+        </div>
+
+        <div class="pg-quote">
+          "초기 단계의 프로젝트가 '장난감 같다'는 비웃음을 산다면, 그것은 아주 좋은 징조입니다. 그 비웃음은 그 프로젝트가 '규모(scale)'를 제외하고는 새로운 아이디어가 가져야 할 모든 본질적인 요소를 갖추고 있다는 뜻이며, 규모란 놈은 대개 시간이 흐르면 자연스럽게 따라오기 마련이기 때문입니다."
+          <cite>— Paul Graham</cite>
+        </div>
+
+        <div class="warn-box" style="background:rgba(201,107,107,.06);border-color:rgba(201,107,107,.2)">
+          ⚠ 가장 위험한 함정 — 프로젝트 단위의 미루기는 "일"의 형태로 위장한다. 자잘한 것들에 바쁘게 몰두하면서 정작 가장 중요한 것을 회피하고 있지는 않은가?
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSHOP -->
+  <section class="section" id="workshop">
+    <div class="section-eyebrow">Workshop Guide</div>
+    <h2>팀 워크숍 진행 가이드</h2>
+    <p class="section-desc">4단계 프레임워크를 팀 전체가 경험하는 60분 워크숍. 주 1회 반복 권장.</p>
+
+    <div class="step-card open" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-number" style="background:var(--accent-dim);color:var(--accent)">60</div>
+        <div class="step-meta">
+          <h3>맹목적 가정 해체 워크숍 (60분)</h3>
+          <span class="step-origin">팀원 3~5명 / 화이트보드 또는 Miro / 포스트잇</span>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="step-body">
+        <div class="timeline">
+          <div class="tl-item active">
+            <div class="tl-time">0 — 10분</div>
+            <div class="tl-title">개별 작성</div>
+            <div class="tl-desc">각자 포스트잇에 "우리 업계에서 당연한 것" 5개씩 작성. 이 단계에서는 토론 금지. 생각나는 대로 빠르게.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10 — 25분</div>
+            <div class="tl-title">분류 및 클러스터링</div>
+            <div class="tl-desc">중복 제거 후 5가지 렌즈(가격/고객/유통/단위/중간자)로 분류. 겹치는 가정은 "공통 믿음"으로 표시 — 그것이 가장 강력한 후보.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">25 — 45분</div>
+            <div class="tl-title">심문 라운드</div>
+            <div class="tl-desc">팀 전체가 각 가정에 4가지 질문(왜/항상/다른업계/누가화내나) 공격. 방어하는 사람이 나오면 좋은 신호 — 그 긴장이 가치 있는 가정.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">45 — 55분</div>
+            <div class="tl-title">Top 3 선별</div>
+            <div class="tl-desc">"파고들수록 흥미로운 것"에만 별표 2개. 우울해지는 건 바로 제거. 별표 2개짜리 Top 3를 남긴다.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">55 — 60분</div>
+            <div class="tl-title">한 줄 스타트업 정의</div>
+            <div class="tl-desc">Top 3 각각에 "이 가정을 깨면 가능한 스타트업"을 한 줄로 작성. 이것이 다음 주 검증의 출발점.</div>
+          </div>
+        </div>
+
+        <div class="q-section-title" style="margin-top:1.5rem">퍼실리테이터 팁</div>
+        <ul class="q-list">
+          <li><strong>방어 발언이 나오면 멈춰라.</strong> "왜 그게 당연하죠?"라고 되물을 것. 방어하는 사람이 기득권을 아는 사람이다.</li>
+          <li><strong>"그건 이미 있어요"는 금지 발언.</strong> 있다는 것 자체가 시장 존재의 증거. 어떻게 다르게 할 수 있는지로 전환.</li>
+          <li><strong>규모에 대한 걱정은 마지막에.</strong> 지금은 가능성이 있는지만 판단. 규모는 검증 이후 문제.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDATION -->
+  <section class="section" id="validation">
+    <div class="section-eyebrow">Validation Score</div>
+    <h2>발굴한 가정의 가치 점수 측정</h2>
+    <p class="section-desc">5가지 기준으로 가정의 가치를 점수화. PG 기준 최소 18점 이상이 베팅할 가치가 있다.</p>
+
+    <div class="step-card open" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-number" style="background:var(--accent-dim);color:var(--accent)">✓</div>
+        <div class="step-meta">
+          <h3>5가지 기준 점수 계산기</h3>
+          <span class="step-origin">각 항목을 1~5점으로 평가 / 최대 25점</span>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="step-body">
+        <div class="score-item">
+          <div class="score-top"><span class="score-qlabel">① 오래된 가정인가? (수십 년 = 구조적 문제)</span><span class="score-val" id="v1">3</span></div>
+          <input type="range" min="1" max="5" value="3" oninput="updateScore()">
+          <div class="score-sub"><span>최근에 생김</span><span>수십 년 된 관행</span></div>
+        </div>
+        <div class="score-item">
+          <div class="score-top"><span class="score-qlabel">② 기득권이 강하게 지키는가?</span><span class="score-val" id="v2">3</span></div>
+          <input type="range" min="1" max="5" value="3" oninput="updateScore()">
+          <div class="score-sub"><span>아무도 신경 안 씀</span><span>강하게 방어됨</span></div>
+        </div>
+        <div class="score-item">
+          <div class="score-top"><span class="score-qlabel">③ 파고들수록 흥미로운가? (PG 핵심 기준)</span><span class="score-val" id="v3">3</span></div>
+          <input type="range" min="1" max="5" value="3" oninput="updateScore()">
+          <div class="score-sub"><span>파고들수록 우울</span><span>파고들수록 흥미</span></div>
+        </div>
+        <div class="score-item">
+          <div class="score-top"><span class="score-qlabel">④ 다른 업계에서 깬 유추 사례가 있나?</span><span class="score-val" id="v4">3</span></div>
+          <input type="range" min="1" max="5" value="3" oninput="updateScore()">
+          <div class="score-sub"><span>없음</span><span>명확한 유추 가능</span></div>
+        </div>
+        <div class="score-item">
+          <div class="score-top"><span class="score-qlabel">⑤ 팀의 전문성 + 흥미가 둘 다 있나?</span><span class="score-val" id="v5">3</span></div>
+          <input type="range" min="1" max="5" value="3" oninput="updateScore()">
+          <div class="score-sub"><span>둘 다 없음</span><span>둘 다 강함</span></div>
+        </div>
+        <div id="verdict">
+          <div class="verdict-score-row">
+            <span class="verdict-num" id="v-total">15</span>
+            <span class="verdict-max">/ 25</span>
+          </div>
+          <div class="verdict-bar"><div class="verdict-fill" id="v-bar" style="width:60%;background:var(--accent)"></div></div>
+          <div class="verdict-label" id="v-label">검증 가치 있음</div>
+          <div class="verdict-desc" id="v-desc">잠재력은 있지만 약한 항목을 보완해야 합니다. 특히 ③번(흥미도)과 ⑤번(팀 적합성)이 낮다면 재고하세요.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="section" id="checklist">
+    <div class="section-eyebrow">Team Checklist</div>
+    <h2>다음 단계를 위한 팀 체크리스트</h2>
+    <p class="section-desc">항목을 클릭해 완료 표시할 수 있습니다. 브라우저 새로고침 전까지 저장됩니다.</p>
+
+    <div class="card" style="background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);padding:1.75rem 2rem;">
+
+      <div class="q-section-title">1단계 — 분야 선택</div>
+      <ul class="checklist" id="cl1">
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">팀원 각자가 이 문제에 집착하는 이유를 한 문단으로 작성했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">이 분야를 깊이 알아갈수록 더 흥미로워지는지 3개월간 확인했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">"유행하는 문제"가 아닌 이유를 팀이 설명할 수 있다</span></li>
+      </ul>
+
+      <div class="q-section-title">2단계 — 최전선 학습</div>
+      <ul class="checklist" id="cl2">
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">잠재 고객 인터뷰를 최소 20건 이상 진행했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">주요 경쟁사 3곳의 "왜 이렇게 만들었나?"를 역추적했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">고객의 현재 workaround를 직접 관찰했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">이 시장의 역사적 실패 사례를 3건 이상 공부했다</span></li>
+      </ul>
+
+      <div class="q-section-title">3단계 — 빈틈 발견</div>
+      <ul class="checklist" id="cl3">
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">맹목적 가정 해체 워크숍을 1회 이상 진행했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">5가지 렌즈로 가정을 분류하고 Top 3를 선별했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">각 가정의 "깨면 누가 화낼까?"를 구체적으로 파악했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">다른 업계에서 비슷한 가정을 깬 유추 사례를 찾았다</span></li>
+      </ul>
+
+      <div class="q-section-title">4단계 — 집요한 탐구</div>
+      <ul class="checklist" id="cl4">
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">가장 작은 형태의 MVP를 정의했다 ("장난감 같다"는 말 들어도 OK)</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">주기적으로 "나는 지금 가장 하고 싶은 일에 전부를 쏟고 있는가?" 물었다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">검증 점수 18점 이상 아이디어에 팀 전체의 에너지를 집중했다</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span class="check-text">프로젝트 단위의 미루기가 아닌 실제 실행을 시작했다</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <span>폴 그레이엄 에세이 기반 · 창업 팀 재해석 버전</span><br>
+      <a href="http://paulgraham.com/greatwork.html" target="_blank">원문 읽기 → paulgraham.com</a>
+    </div>
+    <span class="footer-badge">훌륭한 일은 호기심에서 시작된다</span>
+  </footer>
+
+</main>
+
+<script>
+// ─── STEP TOGGLE ───
+function toggleStep(card) {
+  card.classList.toggle('open');
+}
+
+// ─── LENS TOGGLE ───
+function toggleLens(row) {
+  row.classList.toggle('open');
+}
+
+// ─── VALIDATION SCORE ───
+function updateScore() {
+  const ranges = document.querySelectorAll('input[type=range]');
+  const vals = Array.from(ranges).map(r => parseInt(r.value));
+  vals.forEach((v, i) => {
+    const el = document.getElementById('v' + (i + 1));
+    if (el) el.textContent = v;
+  });
+  const total = vals.reduce((a, b) => a + b, 0);
+  document.getElementById('v-total').textContent = total;
+  const pct = Math.round((total / 25) * 100);
+  const bar = document.getElementById('v-bar');
+  bar.style.width = pct + '%';
+  let color, label, desc;
+  if (total >= 20) {
+    color = '#6ba87a'; label = '강력한 베팅 대상';
+    desc = 'PG 기준 "올바른 방향으로 미친" 아이디어일 가능성이 높습니다. 즉시 가장 작은 MVP를 만들어 실세계에서 검증하세요.';
+  } else if (total >= 14) {
+    color = '#c9a84c'; label = '검증 가치 있음';
+    desc = '잠재력은 있지만 약한 항목을 보완해야 합니다. 특히 ③번(흥미도)과 ⑤번(팀 적합성)이 낮다면 재고하세요.';
+  } else {
+    color = '#c96b6b'; label = '재탐색 권장';
+    desc = '이 가정보다 더 강한 신호를 주는 다른 가정을 찾아보세요. 워크숍을 다시 돌려 더 날카로운 가정을 발굴하세요.';
+  }
+  bar.style.background = color;
+  document.getElementById('v-label').style.color = color;
+  document.getElementById('v-label').textContent = label;
+  document.getElementById('v-desc').textContent = desc;
+  document.getElementById('v-total').style.color = color;
+}
+
+// ─── CHECKLIST ───
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+}
+
+// ─── ACTIVE NAV ───
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-10% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
